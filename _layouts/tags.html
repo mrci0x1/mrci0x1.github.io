@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<section class="portfolio-section list-section">
+  <div class="section-heading">
+    <h2><span class="heading-hash" aria-hidden="true">#</span> Tags</h2>
+    <span>{{ site.tags.size }} TAGS</span>
+  </div>
+  <p class="section-intro">Every topic I have written about so far.</p>
+  <div class="tag-cloud">
+    {% for tag in site.tags %}
+    {% assign tag_name = tag[0] %}
+    {% assign label = site.data.labels.tags[tag_name] | default: tag_name %}
+    {% assign slug = tag_name | slugify %}
+    <a class="tag-pill" href="{{ '/tags/' | append: slug | append: '/' | relative_url }}">
+      <span>{{ label }}</span>
+      <span class="tag-count">{{ tag[1].size }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

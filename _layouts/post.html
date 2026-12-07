@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% assign has_toc = false %}
+{% if content contains '<h2' or content contains '<h3' %}{% assign has_toc = true %}{% endif %}
+<div class="article-breadcrumb">
+  <a class="back-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
+</div>
+<header class="article-header">
+  <div class="post-meta">
+    <span>
+      {% for category in page.categories %}{{ category | upcase }}{% unless forloop.last %}<span class="meta-separator">/</span>{% endunless %}{% endfor %}
+      {% if page.tags.size > 0 %}<span class="meta-separator">/</span>{{ page.tags.first | upcase }}{% endif %}
+    </span>
+    <span>
+      {{ page.date | date: "%b %d, %Y" }}
+      <span class="meta-separator">/</span>
+      {{ content | strip_html | number_of_words | divided_by: 220 | plus: 1 }} MIN READ
+    </span>
+  </div>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="article-subtitle">{{ page.description }}</p>{% endif %}
+</header>
+<div class="article-layout{% unless has_toc %} article-layout-without-contents{% endunless %}">
+  <article class="article-content" id="article-content">
+    {{ content }}
+  </article>
+  {% if has_toc %}
+  <aside class="article-sidebar" aria-label="Table of contents">
+    <details class="toc" open>
+      <summary>CONTENTS</summary>
+      <nav aria-label="Table of contents"><ol id="toc-list"></ol></nav>
+    </details>
+  </aside>
+  {% endif %}
+</div>
+<div class="article-end">
+  <a href="{{ '/' | relative_url }}#writing">← All writing</a>
+</div>

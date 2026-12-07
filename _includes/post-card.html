@@ -1,0 +1,20 @@
+{% assign post = include.post %}
+{% assign number = include.index | prepend: '0' | slice: -2, 2 %}
+{% assign card_category = post.cover_category | default: post.categories.first %}
+<article class="blog-card">
+  <a class="blog-card-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">
+    <figure class="blog-card-media">
+      {% if post.cover %}
+      <img class="cover-art" src="{{ post.cover | relative_url }}" alt="" width="1440" height="810" loading="lazy" decoding="async">
+      {% elsif post.image.path %}
+      <img class="cover-art" src="{{ post.image.path | relative_url }}" alt="" width="1440" height="810" loading="lazy" decoding="async">
+      {% endif %}
+      <span class="cover-kicker"><span class="cover-index">{{ number }}</span> / {{ card_category | upcase }}</span>
+      <span class="cover-title">{{ post.cover_title | default: post.title }}</span>
+    </figure>
+  </a>
+  <div class="blog-card-overlay">
+    <h3 class="blog-card-title"><a class="blog-card-pill" href="{{ post.url | relative_url }}" title="{{ post.title | escape }}">{{ post.title }}</a></h3>
+    <a class="blog-card-action" href="{{ post.url | relative_url }}" aria-label="Open {{ post.title | escape }}" title="Read article">{% include icon-arrow.html %}</a>
+  </div>
+</article>

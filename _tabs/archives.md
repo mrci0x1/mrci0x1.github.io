@@ -1,5 +1,6 @@
 ---
 layout: archives
-icon: fas fa-archive
-order: 3
+title: "Archive"
+description: "Every article, grouped by year."
+permalink: /archives/
 ---

@@ -1,0 +1,21 @@
+{% assign current = page.url %}
+<header class="site-header">
+  <nav class="nav-pill" aria-label="Primary navigation">
+    <a href="{{ '/' | relative_url }}" class="nav-link{% if current == '/' %} nav-link-active{% endif %}">Home</a>
+    <a href="{{ '/' | relative_url }}#writing" class="nav-link{% if current contains '/posts/' or current == '/archives/' or current == '/categories/' or current == '/tags/' %} nav-link-active{% endif %}">Articles</a>
+    <div class="nav-contact">
+      <button type="button" class="nav-link nav-link-cta" id="contact-toggle" aria-expanded="false" aria-haspopup="menu" aria-controls="contact-menu">Contact</button>
+      <div class="contact-popover" id="contact-menu" role="menu" hidden>
+        {% for item in site.contact %}
+        <a class="contact-popover-item" href="{{ item.url }}" role="menuitem"{% if item.url contains 'http' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <span class="contact-popover-meta">
+            <span class="contact-popover-label">{{ item.label }}</span>
+            {% if item.handle %}<span class="contact-popover-handle">{{ item.handle }}</span>{% endif %}
+          </span>
+          {% include icon-arrow.html %}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </nav>
+</header>

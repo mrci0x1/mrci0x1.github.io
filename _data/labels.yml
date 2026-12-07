@@ -1,0 +1,30 @@
+# Human-friendly labels for the raw tags and categories used in posts.
+# Keys must match the values in each post's front matter exactly.
+tags:
+  Bug: Bug
+  trick: Trick
+  Information_Disclosure: Information Disclosure
+  machine: Machine
+  ADCS: ADCS
+  CVE: CVE
+  AD: AD
+  Windows: Windows
+  Linux: Linux
+  "VPN/IKE": VPN / IKE
+  terraform: Terraform
+  restic: Restic
+  snapshots: Snapshots
+  certifications: Certifications
+  ewptx: eWPTX
+  pentest: Pentest
+  Android: Android
+  ADB: ADB
+  Miscs: Misc
+  Web: Web
+categories:
+  HTB: Hack The Box
+  "Bug Hunting": Bug Hunting
+  CTF: CTF
+  "Android Penetration Testing": Android Penetration Testing
+  Certifications: Certifications
+  Machines: Machines

@@ -1,5 +1,6 @@
 ---
 layout: tags
-icon: fas fa-tags
-order: 5
+title: "Tags"
+description: "Every topic I have written about so far."
+permalink: /tags/
 ---

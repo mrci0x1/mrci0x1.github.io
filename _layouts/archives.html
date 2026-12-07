@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<section class="portfolio-section list-section">
+  <div class="section-heading">
+    <h2><span class="heading-hash" aria-hidden="true">#</span> Archive</h2>
+    <span>{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }} POSTS</span>
+  </div>
+  <div class="archive-list">
+    {% assign current_year = "" %}
+    {% for post in site.posts %}
+      {% assign year = post.date | date: "%Y" %}
+      {% if year != current_year %}
+        {% unless forloop.first %}</div>{% endunless %}
+        <h3 class="archive-year">{{ year }}</h3>
+        <div class="archive-year-group">
+        {% assign current_year = year %}
+      {% endif %}
+      <a class="archive-item" href="{{ post.url | relative_url }}">
+        <span class="archive-date">{{ post.date | date: "%b %d" }}</span>
+        <span class="archive-title">{{ post.title }}</span>
+        <span class="archive-arrow" aria-hidden="true">↗</span>
+      </a>
+    {% endfor %}
+    {% unless site.posts.size == 0 %}</div>{% endunless %}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% assign label = site.data.labels.categories[page.title] | default: page.title %}
+<section class="portfolio-section list-section">
+  <div class="section-heading">
+    <h2><span class="heading-hash" aria-hidden="true">#</span> {{ label }}</h2>
+    <span>{{ page.posts.size }} POST{% if page.posts.size != 1 %}S{% endif %}</span>
+  </div>
+  <p class="section-intro">All articles filed under {{ label }}.</p>
+  <div class="blogs-grid">
+    {% for post in page.posts %}
+      {% include post-card.html post=post index=forloop.index %}
+    {% endfor %}
+  </div>
+</section>

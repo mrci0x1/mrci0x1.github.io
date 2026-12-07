@@ -7,6 +7,10 @@ image:
   path: /assets/dup.png
   lqip: data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAADwAABwAAQUxQSDIAAAARL0AmbZurmr57yyIiqE8oiG0bejIYEQTgqiDA9vqnsUSI6H+oAERp2HZ65qP/VIAWAFZQOCBCAAAA8AEAnQEqEAAIAAVAfCWkAALp8sF8rgRgAP7o9FDvMCkMde9PK7euH5M1m6VWoDXf2FkP3BqV0ZYbO6NA/VFIAAAA
   alt: "Bypass-of-Username-Policy-Breaking-the-Rules-with-a-Simple-Trick — blog writeup cover"
+description: "How a simple parsing quirk let me register a username that broke the application's own rules."
+cover_title: "USERNAME POLICY"
+cover_category: "BUG HUNTING"
+cover: "/assets/img/covers/username.svg"
 ---
 
 # Bypass of Username Policy — *Breaking the Rules with a Simple Trick*

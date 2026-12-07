@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<div class="article-breadcrumb">
+  <a class="back-link" href="{{ '/' | relative_url }}">← Home</a>
+</div>
+<header class="article-header">
+  <div class="post-meta">
+    <span>{{ page.title | upcase }}</span>
+    <span>{{ site.social.name | upcase }}</span>
+  </div>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="article-subtitle">{{ page.description }}</p>{% endif %}
+</header>
+<div class="article-layout article-layout-without-contents">
+  <article class="article-content">
+    {{ content }}
+  </article>
+</div>
+<div class="article-end">
+  <a href="{{ '/' | relative_url }}">← Home</a>
+</div>

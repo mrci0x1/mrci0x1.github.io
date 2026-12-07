@@ -1,0 +1,17 @@
+<footer class="site-footer" id="contact">
+  <div class="footer-bar">
+    <div class="footer-identity">
+      <span class="footer-name">{{ site.social.name }}</span>
+      <span class="footer-separator" aria-hidden="true">/</span>
+      <span>Security research</span>
+    </div>
+    <div class="footer-links">
+      {% for item in site.contact %}
+        {% if item.footer %}
+        <a href="{{ item.url }}"{% if item.url contains 'http' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label }}{% if item.label != "Email" and item.handle %} <span>{{ item.handle }}</span>{% endif %} {% include icon-arrow.html %}</a>
+        {% endif %}
+      {% endfor %}
+      <a href="#top" class="footer-top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

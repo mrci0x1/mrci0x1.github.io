@@ -1,15 +1,16 @@
 ---
-icon: fas fa-certificate
-order: 2
-title: Certifications
+layout: page
+title: "Certifications"
+description: "Certifications, competition results, and the write-ups that go with them."
+permalink: /certifications/
 ---
 
 These are the certifications I currently hold, listed from newest to oldest.
 
 | Certification | Issuer | Year |
-| --- | --- | ---: | --- |
-| **eWPTXv3** — eLearnSecurity Web Penetration Tester eXtreme | INE | 2025  |
-| **Top 12th** — The International Competition of Military Technical College | ICMTC | 2026  |
+| --- | --- | ---: |
+| **eWPTXv3** — eLearnSecurity Web Penetration Tester eXtreme | INE | 2025 |
+| **Top 12th** — The International Competition of Military Technical College | ICMTC | 2026 |
 
 ## Writeups
 

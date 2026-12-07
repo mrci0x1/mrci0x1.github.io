@@ -1,43 +1,85 @@
-# Chirpy Starter
+# mrci0x1 — security research journal
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+A white, black and red editorial-style Jekyll site for security write-ups and
+notes. The visual language is built around a canvas-rendered steel backdoor
+with red light spilling through the gap, serif display type, monospaced
+metadata, and technical cover art generated as SVG. The hero is a still scene:
+the door only moves when a visitor presses and holds it, swinging further
+inward, then easing shut on release. Red is used sparingly as the accent
+across navigation, cards, and article details.
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+## Local development
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+Ruby 3.3+ and Bundler are required.
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
-
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```bash
+bundle install
+bundle exec jekyll serve
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+The site is served at `http://127.0.0.1:4000/`.
 
-## Usage
+Production build:
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+```bash
+JEKYLL_ENV=production bundle exec jekyll build
+```
 
-## Contributing
+## Writing a post
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+Add a Markdown file to `_posts` named `YYYY-MM-DD-slug.md`. Front matter:
 
-## License
+```yaml
+---
+title: "Post title"
+date: 2026-06-13
+categories: [HTB]
+tags: [Linux, CVE]
+description: "One-line summary used on the article page and in previews."
+cover_title: "SHORT TITLE"
+cover_category: "HACK THE BOX"
+cover: "/assets/img/covers/example.svg"
+toc: true
+---
+```
 
-This work is published under [MIT][mit] License.
+`cover_title` and `cover_category` are overlaid on the card art in HTML, so
+they stay crisp and selectable. The `cover` file itself is background art only
+and can be generated with `tools/generate_covers.py` after editing its theme
+list.
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+The first entry in `categories` decides which group a post appears in on the
+home page. Only the newest post of each group is featured there; the group
+heading and its collection card link to the full category page. To add a new
+primary category, add it to `category_order` in `_config.yml` and give it a
+display name in `_data/labels.yml`.
+
+## Structure
+
+```text
+_includes/       head, header, footer, article card, icons
+_layouts/        default, home, post, page, archives, categories, tags
+_tabs/           archives, categories, certifications, tags
+assets/css/      site.css (all styling)
+assets/js/       backdoor.js (static hero scene + push interaction), site.js (TOC, copy, contact)
+assets/fonts/    Newsreader, DM Sans, IBM Plex Mono, Noto Sans Arabic, Anton
+assets/img/      covers and favicon
+tools/           cover and metadata generators
+```
+
+## Checking the build
+
+```bash
+python tools/check_links.py
+```
+
+This walks `_site`, verifies every local link and asset resolves, and exits
+non-zero when something is broken.
+
+## Credits
+
+- Site content and identity: [Mohamed Mahmoud](https://mrci0x1.github.io)
+- Visual direction inspired by [x6vrn.github.io](https://x6vrn.github.io)
+- Fonts: Newsreader, DM Sans, IBM Plex Mono, Noto Sans Arabic and Anton via
+  Google Fonts, licensed under the SIL Open Font License (see
+  `assets/fonts/*-OFL.txt`).

@@ -1,5 +1,6 @@
 ---
 layout: categories
-icon: fas fa-stream
-order: 1
+title: "Categories"
+description: "Browse every write-up by category."
+permalink: /categories/
 ---

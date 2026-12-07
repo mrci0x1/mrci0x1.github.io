@@ -1,4 +1,61 @@
 ---
-layout: home
-# Index page
+layout: default
 ---
+<section class="hero-section" aria-labelledby="profile-name">
+  <div class="backdoor-stage" role="button" tabindex="0" aria-label="A heavy steel security door left ajar in a dark corridor, red light spilling through the gap onto the wet floor. Press and hold the door, or hold Enter, to push it open.">
+    <canvas class="backdoor-canvas"></canvas>
+    <canvas class="backdoor-overlay" aria-hidden="true"></canvas>
+    <div class="backdoor-vignette" aria-hidden="true"></div>
+  </div>
+  <div class="hero-content-wrap">
+    <div class="hero-identity">
+      <h1 id="profile-name" class="hero-name">{{ site.social.name }}</h1>
+      <p class="hero-description">{{ site.description | strip_newlines | strip }}</p>
+      <div class="hero-links">
+        <a href="https://www.linkedin.com/in/mohamed1mahmoud/" target="_blank" rel="noopener noreferrer">LinkedIn <span>in/mohamed1mahmoud</span> {% include icon-arrow.html %}</a>
+        <span class="hero-links-dot" aria-hidden="true">·</span>
+        <a href="https://hackerone.com/mrci0x1" target="_blank" rel="noopener noreferrer">HackerOne <span>@mrci0x1</span> {% include icon-arrow.html %}</a>
+        <span class="hero-links-dot" aria-hidden="true">·</span>
+        <a href="https://x.com/mrci0x1" target="_blank" rel="noopener noreferrer">X <span>@mrci0x1</span> {% include icon-arrow.html %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-section blogs-section" id="writing" aria-labelledby="writing-title">
+  <div class="section-heading">
+    <h2 id="writing-title"><span class="heading-hash" aria-hidden="true">#</span> Articles</h2>
+    <span>{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }} ARTICLES · {{ site.category_order | size }} CATEGORIES</span>
+  </div>
+  <p class="section-intro">One latest write-up per category — open a collection to see everything filed under it.</p>
+  {% assign category_index = 0 %}
+  <div class="category-groups">
+    {% for category_name in site.category_order %}
+      {% assign category_posts = site.categories[category_name] %}
+      {% if category_posts %}
+        {% assign category_label = site.data.labels.categories[category_name] | default: category_name %}
+        {% assign category_slug = category_name | slugify %}
+        {% assign category_index = category_index | plus: 1 %}
+        <section class="category-group" aria-labelledby="category-{{ category_slug }}">
+          <a class="category-heading" href="{{ '/categories/' | append: category_slug | append: '/' | relative_url }}">
+            <h3 class="category-title" id="category-{{ category_slug }}"><span class="heading-hash" aria-hidden="true">#</span>{{ category_label }}</h3>
+            <span class="category-count">{{ category_posts.size }} post{% if category_posts.size != 1 %}s{% endif %} <span class="category-arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <div class="blogs-grid">
+            {% include post-card.html post=category_posts.first index=category_index %}
+            <a class="category-more" href="{{ '/categories/' | append: category_slug | append: '/' | relative_url }}" aria-label="Browse all {{ category_posts.size }} post{% if category_posts.size != 1 %}s{% endif %} in {{ category_label }}">
+              <span class="category-more-eyebrow">Collection</span>
+              <span class="category-more-count">{{ category_posts.size | prepend: '0' | slice: -2, 2 }}</span>
+              <span class="category-more-label">post{% if category_posts.size != 1 %}s{% endif %} in this category</span>
+              <span class="category-more-cta">Browse all {% include icon-arrow.html %}</span>
+            </a>
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="motto-section" aria-label="Motto">
+  <p class="motto-text">{{ site.tagline }}</p>
+</section>

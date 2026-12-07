@@ -7,8 +7,11 @@ image:
   path: /assets/cube.png
   lqip: data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAADwAABwAAQUxQSDIAAAARL0AmbZurmr57yyIiqE8oiG0bejIYEQTgqiDA9vqnsUSI6H+oAERp2HZ65qP/VIAWAFZQOCBCAAAA8AEAnQEqEAAIAAVAfCWkAALp8sF8rgRgAP7o9FDvMCkMde9PK7euH5M1m6VWoDXf2FkP3BqV0ZYbO6NA/VFIAAAA
   alt: "TombWatcher HTB — blog writeup cover"
+description: "HackTheBox TombWatcher writeup: Active Directory, ADCS ESC13, and certificate template abuse."
+cover_title: "TOMBWATCHER"
+cover_category: "HACK THE BOX"
+cover: "/assets/img/covers/tombwatcher.svg"
 ---
-
 
 ## Machine Information
 As is common in real life Windows pentests, you will start the TombWatcher box with credentials for the following account: ```henry / H3nry_987TGV!```

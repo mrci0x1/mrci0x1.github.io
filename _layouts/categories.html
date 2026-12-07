@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<section class="portfolio-section list-section">
+  <div class="section-heading">
+    <h2><span class="heading-hash" aria-hidden="true">#</span> Categories</h2>
+    <span>{{ site.categories.size }} CATEGORIES</span>
+  </div>
+  <p class="section-intro">Browse every write-up by category.</p>
+  <div class="taxonomy-grid">
+    {% for category in site.categories %}
+    {% assign category_name = category[0] %}
+    {% assign label = site.data.labels.categories[category_name] | default: category_name %}
+    {% assign slug = category_name | slugify %}
+    <a class="taxonomy-card" href="{{ '/categories/' | append: slug | append: '/' | relative_url }}">
+      <span class="taxonomy-name">{{ label }}</span>
+      <span class="taxonomy-count">{{ category[1].size }} post{% if category[1].size != 1 %}s{% endif %}</span>
+      <span class="taxonomy-arrow" aria-hidden="true">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

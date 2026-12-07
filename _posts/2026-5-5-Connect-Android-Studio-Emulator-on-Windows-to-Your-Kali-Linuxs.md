@@ -7,6 +7,10 @@ image:
   path: /assets/Connect-Android-Studio-Emulator-on-Windows-to-Your-Kali-Linux/d.png
   lqip: data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAADwAABwAAQUxQSDIAAAARL0AmbZurmr57yyIiqE8oiG0bejIYEQTgqiDA9vqnsUSI6H+oAERp2HZ65qP/VIAWAFZQOCBCAAAA8AEAnQEqEAAIAAVAfCWkAALp8sF8rgRgAP7o9FDvMCkMde9PK7euH5M1m6VWoDXf2FkP3BqV0ZYbO6NA/VFIAAAA
   alt: "Connect Android Studio Emulator on Windows to Your Kali Linux"
+description: "Connect an Android Studio emulator on Windows to a Kali Linux VM with ADB for mobile testing."
+cover_title: "ANDROID ADB"
+cover_category: "ANDROID PENTEST"
+cover: "/assets/img/covers/android.svg"
 ---
 
 This guide will help you establish a connection between your Android Studio Emulator running on Windows and your Kali Linux environment. This setup is ideal for mobile penetration testing, especially when running Android Studio directly on Linux is not feasible due to CPU virtualization issues or resource constraints.

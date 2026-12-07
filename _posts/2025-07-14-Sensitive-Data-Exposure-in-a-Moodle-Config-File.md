@@ -7,7 +7,12 @@ image:
   path: /assets/critical.avif
   lqip: data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAADwAABwAAQUxQSDIAAAARL0AmbZurmr57yyIiqE8oiG0bejIYEQTgqiDA9vqnsUSI6H+oAERp2HZ65qP/VIAWAFZQOCBCAAAA8AEAnQEqEAAIAAVAfCWkAALp8sF8rgRgAP7o9FDvMCkMde9PK7euH5M1m6VWoDXf2FkP3BqV0ZYbO6NA/VFIAAAA
   alt: "Sensitive Data Exposure in a Moodle Config File — blog writeup cover"
+description: "A misconfigured Moodle backup exposed database credentials and sensitive configuration."
+cover_title: "MOODLE CONFIG"
+cover_category: "BUG HUNTING"
+cover: "/assets/img/covers/moodle.svg"
 ---
+
 ## Process
 Let’s say your target is example.com. You begin with some Google dorking using simple queries, but nothing interesting comes up.
 
